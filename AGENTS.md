@@ -1,3 +1,25 @@
+# Project: Arktika Cold Storage Landing
+
+Landing page statis untuk jasa cold storage Arktika. Bahasa konten: Indonesia.
+Target: pemilik bisnis makanan, distributor, UMKM yang butuh sewa ruang dingin.
+
+## Aturan Kerja
+- Jangan coding dulu sebelum plan disetujui. 1 chat = 1 file plan.
+- Selalu baca dulu: docs/plan/STATUS.md dan file plan yang sedang dikerjakan.
+- Kalau butuh struktur teknis, baca docs/ARCHITECTURE.md. Kalau butuh alasan keputusan, baca docs/DECISIONS.md. Jangan baca semua file sekaligus.
+- Ikuti Atomic Design: atoms -> molecules -> organisms -> templates -> pages.
+- Jangan ubah token warna / tipografi di luar docs/Design.md.
+- Jangan tambah dependency baru tanpa konfirmasi.
+- Setelah coding, jalankan gate: `npm run build` harus lolos. Setiap perubahan UI harus dibuktikan dengan screenshot.
+
+## Struktur
+- `src/pages/` untuk halaman
+- `src/layouts/` untuk kerangka
+- `src/components/atoms/`, `molecules/`, `organisms/` untuk komponen
+- `src/content/` untuk data teks
+- `src/lib/` untuk logic
+- `public/` untuk gambar
+
 ## Development
 
 When starting the dev server, use background mode:
