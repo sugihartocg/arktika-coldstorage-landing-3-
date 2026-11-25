@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+
+export type AspectRatio = '16:9' | '4:3' | '4:5' | '16:10' | '1:1';
+
+interface Props {
+  aspect?: AspectRatio;
+  alt: string;
+  slotLabel: string;
+  class?: string;
+}
+
+const { aspect = '16:9', alt, slotLabel, class: className = '' } = Astro.props;
+
+const aspectClasses: Record<AspectRatio, string> = {
+  '16:9': 'aspect-video',
+  '4:3': 'aspect-[4/3]',
+  '4:5': 'aspect-[4/5]',
+  '16:10': 'aspect-[16/10]',
+  '1:1': 'aspect-square',
+};
+
+const classes = [
+  'relative w-full overflow-hidden rounded-lg border border-border bg-blueprint-grid flex flex-col items-center justify-center p-4 text-center select-none',
+  aspectClasses[aspect],
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div
+  class={classes}
+  role="img"
+  aria-label={alt}
+>
+  <div class="flex h-12 w-12 items-center justify-center rounded-md bg-bg/90 text-navy-500 shadow-card mb-3 border border-border/60">
+    <Icon name="image" size={24} />
+  </div>
+  <p class="text-[12px] leading-[18px] font-medium tracking-[0.01em] text-text-muted max-w-xs">
+    FOTO: {slotLabel}
+  </p>
+  <span class="mt-1.5 font-mono text-[12px] leading-[18px] text-link font-medium bg-bg/80 px-2 py-0.5 rounded-sm border border-border/50">
+    {aspect}
+  </span>
+</div>

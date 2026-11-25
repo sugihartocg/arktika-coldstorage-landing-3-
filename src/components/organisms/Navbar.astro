@@ -1,0 +1,177 @@
+---
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+
+const navLinks = [
+  { href: '#layanan', label: 'Layanan' },
+  { href: '#kalkulator', label: 'Kalkulator' },
+  { href: '#kontak', label: 'Kontak' },
+];
+---
+
+<header class="sticky top-0 z-40 bg-bg border-b border-border">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 min-h-[var(--spacing-touch)] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+    >
+      <span class="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary shrink-0">
+        <Icon name="snowflake" size={20} />
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="text-[18px] font-extrabold tracking-tight text-primary">Arktika</span>
+        <span class="text-[12px] font-medium text-text-muted">Cold Storage</span>
+      </span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="inline-flex items-center min-h-[var(--spacing-touch)] px-4 rounded-md text-[14px] leading-[22px] font-semibold text-text-muted hover:text-primary hover:bg-bg-subtle transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden md:block">
+        <Button variant="secondary" size="sm" href="#kontak">
+          Konsultasi
+        </Button>
+      </div>
+
+      <button
+        id="mobile-menu-open"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center min-w-[var(--spacing-touch)] min-h-[var(--spacing-touch)] rounded-md text-primary hover:bg-bg-tint transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 cursor-pointer"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  id="mobile-nav-drawer"
+  class="fixed inset-0 z-50 md:hidden hidden bg-bg"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu navigasi mobile"
+>
+  <div class="flex flex-col justify-between h-full overflow-y-auto px-5 pt-3 pb-8">
+    <div>
+      <div class="flex items-center justify-between h-[56px] border-b border-border pb-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 min-h-[var(--spacing-touch)] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary">
+            <Icon name="snowflake" size={20} />
+          </span>
+          <span class="text-[18px] font-extrabold tracking-tight text-primary">Arktika</span>
+        </a>
+
+        <button
+          id="mobile-menu-close"
+          type="button"
+          class="inline-flex items-center justify-center min-w-[var(--spacing-touch)] min-h-[var(--spacing-touch)] rounded-md text-primary hover:bg-bg-tint transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 cursor-pointer"
+          aria-label="Tutup menu navigasi"
+        >
+          <Icon name="x" size={24} />
+        </button>
+      </div>
+
+      <nav aria-label="Navigasi mobile" class="mt-6 flex flex-col gap-2">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            class="flex items-center justify-between min-h-[48px] px-4 rounded-md text-[16px] font-semibold text-text hover:bg-bg-tint hover:text-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+          >
+            <span>{link.label}</span>
+            <Icon name="arrow-right" size={18} class="text-link" />
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-border flex flex-col gap-4">
+      <div class="text-[14px] leading-[22px] text-text-muted space-y-1">
+        <p class="font-semibold text-text">Area Layanan: Medan, Sumut &amp; Aceh</p>
+        <p>Senin–Sabtu, 08.00–17.00 WIB</p>
+      </div>
+      <Button variant="secondary" href="#kontak" class="w-full" data-mobile-nav-link>
+        Konsultasi Sekarang
+      </Button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const drawerLinks = drawer?.querySelectorAll('[data-mobile-nav-link]');
+
+  function getFocusableElements() {
+    if (!drawer) return [];
+    return Array.from(
+      drawer.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+  }
+
+  function openDrawer() {
+    if (!drawer || !openBtn) return;
+    drawer.classList.remove('hidden');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeDrawer(restoreFocus = true) {
+    if (!drawer || !openBtn) return;
+    drawer.classList.add('hidden');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (restoreFocus) openBtn.focus();
+  }
+
+  openBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', () => closeDrawer(true));
+
+  drawerLinks?.forEach((link) => {
+    link.addEventListener('click', () => closeDrawer(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!drawer || drawer.classList.contains('hidden')) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeDrawer(true);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+</script>

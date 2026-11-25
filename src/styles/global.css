@@ -75,15 +75,24 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: var(--font-sans);
     color: var(--color-text);
     background-color: var(--color-bg);
   }
 
   body {
+    overflow-x: clip;
     font-size: 1rem;
     line-height: 1.625;
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    min-width: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -103,4 +112,16 @@
 
 .scroll-anchor {
   scroll-margin-top: var(--spacing-anchor);
+}
+
+.bg-blueprint-grid {
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-navy-500) 7%, transparent) 0px,
+      color-mix(in srgb, var(--color-navy-500) 7%, transparent) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(135deg, var(--color-bg-tint), var(--color-bg-subtle));
 }

@@ -1,0 +1,27 @@
+---
+export type ChipVariant = 'default' | 'spec';
+
+interface Props {
+  variant?: ChipVariant;
+  class?: string;
+}
+
+const { variant = 'default', class: className = '' } = Astro.props;
+
+const variantClasses: Record<ChipVariant, string> = {
+  default: 'font-sans font-semibold text-[14px] leading-[20px]',
+  spec: 'font-mono font-medium text-[14px] leading-[20px]',
+};
+
+const classes = [
+  'inline-flex items-center gap-1.5 min-h-7 px-3 py-1 rounded-full bg-bg-tint text-link',
+  variantClasses[variant],
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<span class={classes}>
+  <slot />
+</span>

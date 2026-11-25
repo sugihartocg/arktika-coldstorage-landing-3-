@@ -1,0 +1,41 @@
+---
+import Icon from '../atoms/Icon.astro';
+---
+
+<div class="hidden md:block bg-bg-dark text-text-muted-on-dark border-b border-white/10">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12 h-[44px] flex items-center justify-between gap-4 text-[14px] leading-[22px] font-medium">
+    <div class="flex items-center gap-5 min-w-0">
+      <span class="inline-flex items-center gap-1.5 truncate">
+        <Icon name="clock" size={15} class="text-navy-500 shrink-0" />
+        <span>Senin–Sabtu, 08.00–17.00 WIB</span>
+      </span>
+      <span class="hidden lg:inline-flex items-center gap-1.5 truncate">
+        <Icon name="map-pin" size={15} class="text-navy-500 shrink-0" />
+        <span>Medan, Sumatera Utara &amp; Aceh</span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-5 shrink-0">
+      <a
+        href="tel:+6281100000911"
+        class="inline-flex items-center min-h-[var(--spacing-touch)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-bg-dark rounded-md"
+        aria-label="Telepon Service Darurat 24 jam di 0811-0000-0911"
+      >
+        <span class="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-accent text-on-accent font-bold text-[13px] leading-none hover:bg-accent-hover transition-colors duration-150">
+          <Icon name="phone" size={14} />
+          <span>Service Darurat: 0811-0000-0911</span>
+        </span>
+      </a>
+
+      <a
+        href="https://wa.me/6281200000123?text=Halo%20Arktika%2C%20saya%20ingin%20konsultasi%20kebutuhan%20cold%20storage."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 min-h-[var(--spacing-touch)] text-text-on-dark hover:text-text-muted-on-dark transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-bg-dark rounded-md"
+      >
+        <Icon name="message-circle" size={15} />
+        <span>WA Sales: <span class="font-mono">0812-0000-0123</span></span>
+      </a>
+    </div>
+  </div>
+</div>

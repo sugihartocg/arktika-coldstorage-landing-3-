@@ -1,12 +1,108 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/atoms/Button.astro';
+import Badge from '../components/atoms/Badge.astro';
+import Chip from '../components/atoms/Chip.astro';
+import ImagePlaceholder from '../components/atoms/ImagePlaceholder.astro';
+import Icon from '../components/atoms/Icon.astro';
 ---
 
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Arktika Cold Storage</title>
-  </head>
-  <body>
-  </body>
-</html>
+<BaseLayout>
+  <section class="bg-bg-dark text-text-on-dark py-16 lg:py-24">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
+      <div class="max-w-2xl">
+        <h1 class="text-[length:var(--text-display)] leading-[var(--text-display--line-height)] font-extrabold tracking-[-0.02em]">
+          Arktika Cold Storage
+        </h1>
+        <p class="mt-4 text-[17px] md:text-[18px] leading-[28px] md:leading-[30px] text-text-muted-on-dark max-w-prose">
+          Verifikasi fondasi S0: token warna, tipografi fluid, atom, dan shell navigasi.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <Button variant="on-dark" href="#layanan">
+            <span>Cek Anchor Layanan</span>
+            <Icon name="arrow-right" size={18} />
+          </Button>
+          <Button variant="on-dark" href="#kalkulator">
+            Cek Anchor Kalkulator
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bg py-16 lg:py-24">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12 space-y-10">
+      <div>
+        <h2 class="text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-bold tracking-[-0.015em] text-primary">
+          Verifikasi Komponen Atom
+        </h2>
+        <p class="mt-2 text-[16px] leading-[26px] text-text-muted max-w-prose">
+          Seluruh tombol, badge, chip, dan placeholder foto menggunakan token dari Design.md.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <Button variant="primary">Primary (On-Accent Navy)</Button>
+        <Button variant="secondary">Secondary (Navy)</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="link" href="#kontak">
+          <span>Tautan Link</span>
+          <Icon name="arrow-right" size={18} />
+        </Button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <Badge variant="accent">Layanan Industri</Badge>
+        <Badge variant="dummy" />
+        <Chip>Medan &amp; Aceh</Chip>
+        <Chip variant="spec">−20°C · 120 m³</Chip>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ImagePlaceholder
+          aspect="16:9"
+          alt="Placeholder foto teknisi berAPD di depan pintu cold room"
+          slotLabel="Teknisi berAPD di depan pintu cold room (16:9)"
+        />
+        <ImagePlaceholder
+          aspect="4:3"
+          alt="Placeholder foto interior ruang pendingin dengan rak palet"
+          slotLabel="Interior ruang beku dengan rak palet (4:3)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="scroll-anchor bg-bg-subtle py-16 lg:py-24 border-t border-border">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
+      <h2 class="text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-bold tracking-[-0.015em] text-primary">
+        Layanan Cold Storage (#layanan)
+      </h2>
+      <p class="mt-3 text-[16px] leading-[26px] text-text-muted max-w-prose">
+        Placeholder anchor untuk memverifikasi jarak scroll-margin-top (96px) agar judul tidak tertutup navbar sticky.
+      </p>
+    </div>
+  </section>
+
+  <section id="kalkulator" class="scroll-anchor bg-bg py-16 lg:py-24 border-t border-border">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
+      <h2 class="text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-bold tracking-[-0.015em] text-primary">
+        Kalkulator Estimasi Ruang (#kalkulator)
+      </h2>
+      <p class="mt-3 text-[16px] leading-[26px] text-text-muted max-w-prose">
+        Placeholder anchor untuk blok kalkulator estimasi volume dan kapasitas ruang pendingin (akan dibangun di S2).
+      </p>
+    </div>
+  </section>
+
+  <section id="kontak" class="scroll-anchor bg-bg-subtle py-16 lg:py-24 border-t border-border">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
+      <h2 class="text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-bold tracking-[-0.015em] text-primary">
+        Konsultasi &amp; Kontak (#kontak)
+      </h2>
+      <p class="mt-3 text-[16px] leading-[26px] text-text-muted max-w-prose">
+        Placeholder anchor untuk blok CTA penutup dan informasi kontak (akan dibangun di S3).
+      </p>
+    </div>
+  </section>
+</BaseLayout>

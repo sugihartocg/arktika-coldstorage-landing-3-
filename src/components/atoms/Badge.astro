@@ -1,0 +1,27 @@
+---
+export type BadgeVariant = 'accent' | 'dummy';
+
+interface Props {
+  variant?: BadgeVariant;
+  class?: string;
+}
+
+const { variant = 'accent', class: className = '' } = Astro.props;
+
+const variantClasses: Record<BadgeVariant, string> = {
+  accent: 'bg-orange-100 text-accent-text',
+  dummy: 'bg-border/40 text-slate-700',
+};
+
+const classes = [
+  'inline-flex items-center px-2.5 py-0.5 rounded-sm text-[12px] leading-[18px] font-bold uppercase tracking-[0.04em]',
+  variantClasses[variant],
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<span class={classes}>
+  <slot>{variant === 'dummy' ? 'CONTOH' : ''}</slot>
+</span>

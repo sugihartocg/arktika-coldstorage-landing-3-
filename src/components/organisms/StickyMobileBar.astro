@@ -1,0 +1,32 @@
+---
+import Button from '../atoms/Button.astro';
+import Icon from '../atoms/Icon.astro';
+---
+
+<div
+  class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-bg border-t border-border shadow-raised px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
+  role="region"
+  aria-label="Aksi cepat kontak"
+>
+  <div class="grid grid-cols-2 gap-2.5">
+    <Button
+      variant="primary"
+      href="https://wa.me/6281200000123?text=Halo%20Arktika%2C%20saya%20ingin%20konsultasi%20kebutuhan%20cold%20storage."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="w-full px-2 gap-1.5 text-[13px]"
+    >
+      <Icon name="message-circle" size={16} />
+      <span>WA Sales</span>
+    </Button>
+
+    <Button
+      variant="secondary"
+      href="tel:+6281100000911"
+      class="w-full px-2 gap-1.5 text-[13px]"
+    >
+      <Icon name="phone" size={16} />
+      <span>Service Darurat</span>
+    </Button>
+  </div>
+</div>

@@ -16,7 +16,7 @@ Rencana master lengkap dapat dilihat di [docs/plan/MASTER-PLAN.md](MASTER-PLAN.m
 
 | Sesi | File Plan | Deskripsi | Status | Chat Room |
 |---|---|---|---|---|
-| **S0** | `docs/plan/S0-setup-foundations.md` | Tooling Tailwind v4, Global CSS tokens, Atoms dasar, Shell Layout (Topbar, Navbar anchor, Footer, StickyMobileBar) | **Pending** (Siap Eksekusi) | Room S0 |
+| **S0** | `docs/plan/S0-setup-foundations.md` | Tooling Tailwind v4, Global CSS tokens, Atoms dasar, Shell Layout (Topbar, Navbar anchor, Footer, StickyMobileBar) | **Selesai** | Room S0 |
 | **S1a** | `docs/plan/S1a-hero-statis.md` | Hero visual statis (desktop & mobile 360px), verifikasi visual vs Conoz | Pending | Room S1a |
 | **S1b** | `docs/plan/S1b-form-trust-layanan.md` | Logic WA (`buatPesanWA.ts`), Form Hero ke WA, Trust Bar (angka mono & sektor), Layanan x3 | Pending | Room S1b |
 | **S2** | `docs/plan/S2-aplikasi-kalkulator-alur.md` | Logic kalkulator (`estimasiRuang.ts`), Pengaplikasian x6, Kalkulator reaktif, Alur Kerja 6 langkah | Pending | Room S2 |
@@ -36,3 +36,4 @@ Rencana master lengkap dapat dilihat di [docs/plan/MASTER-PLAN.md](MASTER-PLAN.m
 
 ## Log Eksekusi
 - 2026-11-23: Inisialisasi struktur roadmap V1 & V2. File plan MASTER-PLAN.md dan S0 dibuat.
+- 2026-11-25: S0 selesai dieksekusi (`global.css`, 5 atoms, 4 shell organisms, `BaseLayout.astro`, `index.astro`). `npm run build` lolos dan audit `/hallmark` dijalankan.
