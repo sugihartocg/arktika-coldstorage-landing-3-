@@ -1,0 +1,37 @@
+---
+import ServiceCard from '../molecules/ServiceCard.astro';
+import layananData from '../../data/layanan.json';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'layanan' } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby="layanan-heading"
+  class="scroll-anchor bg-bg-subtle py-16 lg:py-24"
+>
+  <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
+    <div class="mb-10 lg:mb-14">
+      <h2
+        id="layanan-heading"
+        class="text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-bold tracking-[-0.015em] text-primary"
+      >
+        Layanan Kami
+      </h2>
+      <p class="mt-3 text-[16px] leading-[26px] text-text-muted max-w-prose">
+        Dari instalasi hingga perawatan rutin, kami tangani keseluruhan siklus
+        hidup cold storage Anda.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {layananData.map((service) => (
+        <ServiceCard service={service} />
+      ))}
+    </div>
+  </div>
+</section>

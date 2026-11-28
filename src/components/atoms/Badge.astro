@@ -1,5 +1,5 @@
 ---
-export type BadgeVariant = 'accent' | 'dummy';
+export type BadgeVariant = 'accent' | 'dummy' | 'dummy-dark';
 
 interface Props {
   variant?: BadgeVariant;
@@ -11,6 +11,7 @@ const { variant = 'accent', class: className = '' } = Astro.props;
 const variantClasses: Record<BadgeVariant, string> = {
   accent: 'bg-orange-100 text-accent-text',
   dummy: 'bg-border/40 text-slate-700',
+  'dummy-dark': 'bg-white/10 text-slate-300',
 };
 
 const classes = [
@@ -23,5 +24,5 @@ const classes = [
 ---
 
 <span class={classes}>
-  <slot>{variant === 'dummy' ? 'CONTOH' : ''}</slot>
+  <slot>{variant === 'dummy' || variant === 'dummy-dark' ? 'CONTOH' : ''}</slot>
 </span>

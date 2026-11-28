@@ -1,0 +1,87 @@
+---
+import ImagePlaceholder from '../atoms/ImagePlaceholder.astro';
+import Icon from '../atoms/Icon.astro';
+import Chip from '../atoms/Chip.astro';
+import Badge from '../atoms/Badge.astro';
+import type { IconName } from '../atoms/Icon.astro';
+
+interface LayananItem {
+  slug: string;
+  nama: string;
+  deskripsi: string;
+  iconName: string;
+  highlight: string[];
+  isDummy: boolean;
+}
+
+interface Props {
+  service: LayananItem;
+}
+
+const { service } = Astro.props;
+---
+
+<a
+  href={`#layanan`}
+  class="group block bg-bg rounded-lg overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 cursor-pointer"
+  style="box-shadow: var(--shadow-card)"
+  aria-label={`Layanan ${service.nama}`}
+>
+  <!-- Foto placeholder 4:5 -->
+  <div class="overflow-hidden">
+    <ImagePlaceholder
+      aspect="4:5"
+      alt={`Foto layanan ${service.nama}`}
+      slotLabel={`${service.nama} (4:5)`}
+      class="!rounded-none transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+    />
+  </div>
+
+  <!-- Isi kartu -->
+  <div class="p-5 md:p-6 flex flex-col gap-3">
+    <!-- Ikon dalam wadah ice-100 -->
+    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-bg-tint text-link shrink-0">
+      <Icon name={service.iconName as IconName} size={20} />
+    </div>
+
+    <!-- Judul -->
+    <h3
+      class="text-[length:var(--text-h3)] leading-[var(--text-h3--line-height)] font-bold tracking-[-0.01em] text-text"
+    >
+      {service.nama}
+    </h3>
+
+    <!-- Deskripsi — max 2 baris via line-clamp -->
+    <p class="text-[14px] leading-[22px] font-medium text-text-muted line-clamp-2">
+      {service.deskripsi}
+    </p>
+
+    <!-- Highlight chips -->
+    <div class="flex flex-wrap gap-2 mt-1">
+      {service.highlight.map((h) => (
+        <Chip>{h}</Chip>
+      ))}
+    </div>
+
+    <!-- Tautan pelajari -->
+    <div class="mt-2 flex items-center gap-1 text-[15px] leading-[20px] font-bold text-link group-hover:text-primary transition-colors duration-150">
+      <span>Pelajari selengkapnya</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="transition-transform duration-150 group-hover:translate-x-0.5"
+      >
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "instalasi",
+    "nama": "Instalasi Cold Room",
+    "deskripsi": "Pembangunan ruang pendingin baru dari nol: survey, desain, pengadaan panel, instalasi mekanikal-elektrikal, dan uji suhu.",
+    "iconName": "snowflake",
+    "highlight": ["Chiller 0–5°C", "Cold Storage −18 s/d −25°C", "Blast Freezer −30 s/d −40°C"],
+    "isDummy": true
+  },
+  {
+    "slug": "service",
+    "nama": "Service & Maintenance",
+    "deskripsi": "Perawatan berkala, perbaikan darurat 24 jam, dan kontrak maintenance untuk menjaga suhu tetap stabil sepanjang tahun.",
+    "iconName": "wrench",
+    "highlight": ["Service darurat 24 jam", "Preventif bulanan", "Garansi pengerjaan"],
+    "isDummy": true
+  },
+  {
+    "slug": "sparepart",
+    "nama": "Suku Cadang",
+    "deskripsi": "Penyediaan dan penggantian komponen: kompresor, kondensing unit, evaporator, panel PU, dan aksesori sistem pendingin.",
+    "iconName": "wrench",
+    "highlight": ["Kompresor & kondensing", "Panel PU & insulasi", "Aksesori sistem"],
+    "isDummy": true
+  }
+]

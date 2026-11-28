@@ -1,0 +1,337 @@
+---
+import ImagePlaceholder from '../atoms/ImagePlaceholder.astro';
+import Button from '../atoms/Button.astro';
+import StatCard from '../molecules/StatCard.astro';
+import FormField from '../molecules/FormField.astro';
+import Icon from '../atoms/Icon.astro';
+import site from '../../data/site.json';
+---
+
+<section
+  id="hero"
+  aria-label="Penawaran cold storage"
+  class="relative overflow-x-clip"
+>
+  <!-- Latar: ImagePlaceholder penuh absolute -->
+  <div class="absolute inset-0 z-0" aria-hidden="true">
+    <ImagePlaceholder
+      aspect="16:9"
+      alt="Teknisi berAPD di depan pintu cold room, nada dingin"
+      slotLabel="Teknisi berAPD di depan pintu cold room (16:9)"
+      decorative
+      class="!rounded-none w-full h-full object-cover"
+    />
+  </div>
+
+  <!-- Overlay gradient navy solid -->
+  <div
+    class="absolute inset-0 z-10 hero-overlay"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Konten -->
+  <div class="relative z-20 min-h-[640px] flex items-center py-10 lg:py-12">
+    <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12 w-full">
+      <div class="grid lg:grid-cols-[55fr_40fr] gap-8 lg:gap-12 items-start">
+
+        <!-- Kolom kiri: Teks & CTA -->
+        <div class="flex flex-col justify-center">
+          <!-- Eyebrow -->
+          <p class="text-[12px] leading-[16px] font-bold tracking-[0.08em] uppercase text-accent mb-4">
+            Kontraktor Cold Room Medan
+          </p>
+
+          <!-- H1 -->
+          <h1
+            class="text-[length:var(--text-display)] leading-[var(--text-display--line-height)] font-extrabold tracking-[-0.02em] text-text-on-dark max-w-[520px]"
+          >
+            Bangun Cold Room yang Tepat, Sejak Awal
+          </h1>
+
+          <!-- Sub headline -->
+          <p
+            class="mt-3 text-[17px] md:text-[18px] leading-[28px] md:leading-[30px] text-text-muted-on-dark max-w-[480px]"
+          >
+            Instalasi, service, dan suku cadang cold storage untuk Sumatera
+            Utara dan Aceh.
+          </p>
+
+          <!-- CTA group -->
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <Button variant="on-dark" href="#kalkulator">
+              Hitung Estimasi Ruang
+            </Button>
+            <a
+              href="#portofolio"
+              class="text-[15px] leading-[20px] font-bold text-text-on-dark underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-bg-dark rounded-sm min-h-[44px] inline-flex items-center"
+            >
+              Lihat Portofolio
+            </a>
+          </div>
+
+          <!-- Telepon service darurat -->
+          <p class="mt-4 text-[12px] leading-[18px] font-medium tracking-[0.01em] text-text-muted-on-dark">
+            Service darurat 24 jam:{' '}
+            <a
+              href={`tel:${site.waService.replace(/-/g, '')}`}
+              class="text-text-on-dark underline-offset-2 hover:underline"
+            >
+              {site.teleponDarurat}
+            </a>
+          </p>
+        </div>
+
+        <!-- Kolom kanan: Stat cards + Form card -->
+        <div class="w-full">
+          <!-- 2 StatCard -->
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <StatCard value="12+" label="Tahun berpengalaman" isDummy={true} />
+            <StatCard value="150+" label="Unit terpasang" isDummy={true} />
+          </div>
+
+          <!-- Form card -->
+          <div class="bg-bg rounded-lg p-5 md:p-6" style="box-shadow: var(--shadow-raised)">
+            <h2
+              class="text-[length:var(--text-h3)] leading-[var(--text-h3--line-height)] font-bold tracking-[-0.01em] text-text mb-4"
+            >
+              Minta Penawaran
+            </h2>
+
+            <form
+              id="form-hero"
+              novalidate
+              class="flex flex-col gap-3"
+            >
+              <FormField
+                id="nama"
+                label="Nama"
+                required={true}
+                placeholder="Nama lengkap Anda"
+                autocomplete="name"
+              />
+              <FormField
+                id="perusahaan"
+                label="Perusahaan"
+                placeholder="Nama perusahaan (opsional)"
+                autocomplete="organization"
+              />
+              <FormField
+                id="wa"
+                label="No. WhatsApp"
+                type="tel"
+                required={true}
+                placeholder="0812 3456 7890"
+                autocomplete="tel"
+              />
+              <FormField
+                id="jenis-ruang"
+                label="Jenis Ruang"
+                type="select"
+                options={[
+                  { value: '', label: 'Pilih jenis ruang' },
+                  { value: 'chiller', label: 'Chiller (0–5°C)' },
+                  { value: 'cold-storage', label: 'Cold Storage (−18 s/d −25°C)' },
+                  { value: 'blast-freezer', label: 'Blast Freezer (−30 s/d −40°C)' },
+                  { value: 'belum-tahu', label: 'Belum tahu' },
+                ]}
+              />
+
+              <div class="mt-2">
+                <button
+                  id="btn-submit-hero"
+                  type="submit"
+                  class="w-full inline-flex items-center justify-center gap-2 font-bold text-[15px] leading-[20px] rounded-md h-12 px-4 sm:px-6 whitespace-nowrap bg-accent text-on-accent hover:bg-accent-hover active:scale-[0.98] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none"
+                >
+                  Konsultasi via WhatsApp
+                  <Icon name="message-circle" size={18} />
+                </button>
+              </div>
+
+              <!-- Status aria-live -->
+              <div
+                id="form-status"
+                aria-live="polite"
+                class="text-center"
+              ></div>
+
+              <p class="text-[12px] leading-[18px] font-medium tracking-[0.01em] text-text-muted text-center">
+                Biasanya dibalas dalam 1 sampai 2 jam di hari kerja
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ── Helper: tampil / hapus error ──────────────────────────────────────────
+  function tampilError(fieldId: string, pesan: string) {
+    const wrapper = document.getElementById(`${fieldId}-error`);
+    if (!wrapper) return;
+    const span = wrapper.querySelector('.error-text');
+    if (span) span.textContent = pesan;
+    wrapper.classList.remove('hidden');
+    wrapper.classList.add('flex');
+    const field = document.getElementById(fieldId);
+    if (field) {
+      field.classList.add('!border-danger', '!ring-danger/25');
+      field.setAttribute('aria-invalid', 'true');
+    }
+  }
+
+  function hapusError(fieldId: string) {
+    const wrapper = document.getElementById(`${fieldId}-error`);
+    if (!wrapper) return;
+    wrapper.classList.add('hidden');
+    wrapper.classList.remove('flex');
+    const field = document.getElementById(fieldId);
+    if (field) {
+      field.classList.remove('!border-danger', '!ring-danger/25');
+      field.removeAttribute('aria-invalid');
+    }
+  }
+
+  // ── Helper: normalisasi WA ─────────────────────────────────────────────
+  function normalisasiWA(input: string): string | null {
+    const bersih = input.replace(/[\s\-().+]/g, '');
+    if (!/^\d+$/.test(bersih) || bersih.length < 9) return null;
+    if (/^08/.test(bersih)) return '62' + bersih.slice(1);
+    if (/^62/.test(bersih)) return bersih;
+    return null;
+  }
+
+  // ── Validasi per field ─────────────────────────────────────────────────
+  function validasiField(fieldId: string): boolean {
+    const field = document.getElementById(fieldId) as HTMLInputElement | HTMLSelectElement | null;
+    if (!field) return true;
+
+    const val = field.value.trim();
+    const required = field.hasAttribute('required');
+
+    if (required && !val) {
+      tampilError(fieldId, 'Field ini wajib diisi.');
+      return false;
+    }
+
+    if (fieldId === 'wa' && val) {
+      if (!normalisasiWA(val)) {
+        tampilError(fieldId, 'Format nomor tidak valid. Gunakan 08..., +62..., atau 62...');
+        return false;
+      }
+    }
+
+    hapusError(fieldId);
+    return true;
+  }
+
+  // ── Setup form ─────────────────────────────────────────────────────────
+  const form = document.getElementById('form-hero') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('btn-submit-hero') as HTMLButtonElement | null;
+  const statusArea = document.getElementById('form-status');
+  const fieldIds = ['nama', 'wa', 'jenis-ruang'];
+
+  if (form && submitBtn && statusArea) {
+    const allFieldIds = ['nama', 'perusahaan', 'wa', 'jenis-ruang'];
+
+    // Listener blur: validasi saat keluar dari field
+    allFieldIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      el.addEventListener('blur', () => validasiField(id));
+
+      // Setelah error muncul: validasi ulang tiap ketikan sampai valid
+      el.addEventListener('input', () => {
+        const errWrapper = document.getElementById(`${id}-error`);
+        if (errWrapper && !errWrapper.classList.contains('hidden')) {
+          validasiField(id);
+        }
+      });
+    });
+
+    // Listener submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Validasi semua required fields
+      const valid = fieldIds.every((id) => validasiField(id));
+
+      if (!valid) {
+        // Fokus ke field error pertama
+        for (const id of fieldIds) {
+          const errWrapper = document.getElementById(`${id}-error`);
+          if (errWrapper && !errWrapper.classList.contains('hidden')) {
+            const field = document.getElementById(id);
+            field?.focus();
+            break;
+          }
+        }
+        return;
+      }
+
+      // Ambil nilai
+      const nama = (document.getElementById('nama') as HTMLInputElement).value.trim();
+      const perusahaan = (document.getElementById('perusahaan') as HTMLInputElement).value.trim();
+      const waInput = (document.getElementById('wa') as HTMLInputElement).value.trim();
+      const jenisRuangEl = document.getElementById('jenis-ruang') as HTMLSelectElement;
+      const jenisRuang = jenisRuangEl.options[jenisRuangEl.selectedIndex]?.text || jenisRuangEl.value;
+
+      // Normalisasi nomor WA
+      const nomor = normalisasiWA(waInput);
+      if (!nomor) return;
+
+      // Buat pesan
+      const lines = [
+        'Halo Arktika, saya ingin konsultasi kebutuhan cold storage.',
+        '',
+        `Nama: ${nama}`,
+      ];
+      if (perusahaan) lines.push(`Perusahaan: ${perusahaan}`);
+      lines.push(`Jenis ruang: ${jenisRuang}`);
+      lines.push('');
+      lines.push('Mohon informasi lebih lanjut. Terima kasih.');
+
+      const pesan = lines.join('\n');
+      const waUrl = `https://wa.me/6281200000123?text=${encodeURIComponent(pesan)}`;
+
+      // Update state tombol
+      const labelAsli = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Membuka WhatsApp\u2026';
+      statusArea.innerHTML = '';
+
+      // Buka WhatsApp
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      // Setelah 1,5 detik: tampilkan tautan cadangan + restore tombol
+      setTimeout(() => {
+        statusArea.innerHTML = `
+          <a
+            href="${waUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[14px] leading-[22px] font-medium text-link underline underline-offset-2 hover:text-primary"
+          >
+            WhatsApp tidak terbuka? Klik di sini
+          </a>
+        `;
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = labelAsli;
+      }, 1500);
+    });
+  }
+</script>
+
+<style>
+  .hero-overlay {
+    background: var(--gradient-hero);
+  }
+
+  @media (max-width: 1023px) {
+    .hero-overlay {
+      background: var(--gradient-hero-mobile);
+    }
+  }
+</style>

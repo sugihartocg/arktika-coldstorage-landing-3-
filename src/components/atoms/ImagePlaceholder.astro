@@ -8,9 +8,16 @@ interface Props {
   alt: string;
   slotLabel: string;
   class?: string;
+  decorative?: boolean;
 }
 
-const { aspect = '16:9', alt, slotLabel, class: className = '' } = Astro.props;
+const {
+  aspect = '16:9',
+  alt,
+  slotLabel,
+  class: className = '',
+  decorative = false,
+} = Astro.props;
 
 const aspectClasses: Record<AspectRatio, string> = {
   '16:9': 'aspect-video',
@@ -34,13 +41,17 @@ const classes = [
   role="img"
   aria-label={alt}
 >
-  <div class="flex h-12 w-12 items-center justify-center rounded-md bg-bg/90 text-navy-500 shadow-card mb-3 border border-border/60">
-    <Icon name="image" size={24} />
-  </div>
-  <p class="text-[12px] leading-[18px] font-medium tracking-[0.01em] text-text-muted max-w-xs">
-    FOTO: {slotLabel}
-  </p>
-  <span class="mt-1.5 font-mono text-[12px] leading-[18px] text-link font-medium bg-bg/80 px-2 py-0.5 rounded-sm border border-border/50">
-    {aspect}
-  </span>
+  {!decorative && (
+    <>
+      <div class="flex h-12 w-12 items-center justify-center rounded-md bg-bg/90 text-navy-500 shadow-card mb-3 border border-border/60">
+        <Icon name="image" size={24} />
+      </div>
+      <p class="text-[12px] leading-[18px] font-medium tracking-[0.01em] text-text-muted max-w-xs">
+        FOTO: {slotLabel}
+      </p>
+      <span class="mt-1.5 font-mono text-[12px] leading-[18px] text-link font-medium bg-bg/80 px-2 py-0.5 rounded-sm border border-border/50">
+        {aspect}
+      </span>
+    </>
+  )}
 </div>

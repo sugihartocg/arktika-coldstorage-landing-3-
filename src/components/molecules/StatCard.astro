@@ -1,0 +1,27 @@
+---
+import Badge from '../atoms/Badge.astro';
+
+interface Props {
+  value: string;
+  label: string;
+  isDummy?: boolean;
+}
+
+const { value, label, isDummy = false } = Astro.props;
+---
+
+<div class="relative bg-bg-dark border border-white/12 rounded-lg p-4">
+  {isDummy && (
+    <div class="absolute top-2 right-2">
+      <Badge variant="dummy-dark" />
+    </div>
+  )}
+  <p
+    class="font-mono text-[length:var(--text-stat)] leading-[var(--text-stat--line-height)] font-semibold tracking-[-0.01em] text-text-on-dark"
+  >
+    {value}
+  </p>
+  <p class="mt-1 text-[14px] leading-[22px] font-medium text-text-muted-on-dark">
+    {label}
+  </p>
+</div>

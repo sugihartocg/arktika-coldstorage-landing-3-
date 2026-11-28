@@ -1,0 +1,48 @@
+---
+import Badge from '../atoms/Badge.astro';
+import Chip from '../atoms/Chip.astro';
+import site from '../../data/site.json';
+
+const sektors = ['Horeka', 'Distribusi', 'Retail', 'Farmasi', 'Logistik', 'Industri Makanan'];
+---
+
+<section aria-label="Statistik dan sektor klien" class="bg-bg py-14 lg:py-20 border-b border-border">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
+
+    <!-- 4 angka mono -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+      {site.trustAngka.map((item) => (
+        <div class="flex flex-col items-center md:items-start text-center md:text-left">
+          <div class="relative inline-flex flex-col">
+            <span
+              class="font-mono text-[length:var(--text-stat)] leading-[var(--text-stat--line-height)] font-semibold tracking-[-0.01em] text-primary"
+            >
+              {item.nilai}
+            </span>
+            {item.isDummy && (
+              <div class="absolute -top-2 -right-10">
+                <Badge variant="dummy" />
+              </div>
+            )}
+          </div>
+          <span class="mt-1 text-[14px] leading-[22px] font-medium text-text-muted">
+            {item.label}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Strip sektor placeholder -->
+    <div class="mt-10 pt-8 border-t border-border">
+      <p class="text-[12px] leading-[18px] font-medium tracking-[0.01em] text-text-muted text-center mb-5">
+        Contoh sektor klien
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        {sektors.map((sektor) => (
+          <Chip>{sektor}</Chip>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

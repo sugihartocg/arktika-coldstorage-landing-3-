@@ -11,6 +11,8 @@ Target: pemilik bisnis makanan, distributor, UMKM yang butuh sewa ruang dingin.
 - Jangan ubah token warna / tipografi di luar docs/Design.md.
 - Jangan tambah dependency baru tanpa konfirmasi.
 - Setelah coding, jalankan gate: `npm run build` harus lolos. Setiap perubahan UI harus dibuktikan dengan screenshot.
+- Saat berpindah plan/sesi (plan 1 → plan lainnya): update `docs/plan/STATUS.md`, pastikan file plan tujuan disetujui, lalu commit & push ke GitHub sebelum coding baru.
+- Sebelum audit (hallmark / skill lain): commit & push ke GitHub terlebih dahulu agar audit berjalan pada versi terbaru.
 
 ## Struktur
 - `src/pages/` untuk halaman

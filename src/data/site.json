@@ -1,0 +1,20 @@
+{
+  "nama": "PT Arktika Solusi Pendingin",
+  "tagline": "Kontraktor cold storage terpercaya untuk industri Sumatera Utara dan Aceh",
+  "waHref": "https://wa.me/6281200000123",
+  "waSales": "0812-0000-0123",
+  "waService": "0811-0000-0911",
+  "waServiceHref": "https://wa.me/6281100000911",
+  "teleponDarurat": "0811-0000-0911",
+  "alamat": "Jl. Industri Pendingin No. 88, Medan Deli, Medan 20242",
+  "areaLayanan": "Medan, Deli Serdang, Binjai, seluruh Sumatera Utara & Aceh",
+  "jamKantor": "Senin sampai Sabtu, pukul 08.00 sampai 17.00 WIB",
+  "indexable": false,
+  "isDummy": true,
+  "trustAngka": [
+    {"nilai": "12+", "label": "Tahun beroperasi", "isDummy": true},
+    {"nilai": "150+", "label": "Unit terpasang", "isDummy": true},
+    {"nilai": "24", "label": "Teknisi berpengalaman", "isDummy": true},
+    {"nilai": "<2j", "label": "Target respons service", "isDummy": true}
+  ]
+}

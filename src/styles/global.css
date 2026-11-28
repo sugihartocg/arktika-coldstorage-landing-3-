@@ -1,3 +1,4 @@
+/* Hallmark · audit 2026-11-26 · built: the project (S0-S1b) · system: docs/Design.md (locked) · polish: 10a 19 40 48 49a 67 73 F3 F16 · open: 54 + 67 eyebrow (Design.md 4.1) */
 @import "tailwindcss";
 
 @theme static {
@@ -49,6 +50,7 @@
   --color-text-muted-on-dark: var(--color-slate-300);
   --color-link: var(--color-navy-700);
   --color-border: var(--color-slate-300);
+  --color-border-strong: var(--color-navy-500);
   --color-focus: var(--color-navy-500);
 
   /* Tipografi fluid, layar 360px sampai 1024px */
@@ -70,6 +72,15 @@
   /* Bayangan */
   --shadow-card: 0 1px 2px rgb(10 37 64 / .06), 0 8px 24px rgb(10 37 64 / .08);
   --shadow-raised: 0 16px 40px rgb(10 37 64 / .16);
+
+  /* Gradien overlay hero (dipakai HeroSection) */
+  --gradient-hero: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-navy-950) 95%, transparent) 0%,
+    color-mix(in srgb, var(--color-navy-950) 82%, transparent) 55%,
+    color-mix(in srgb, var(--color-navy-900) 68%, transparent) 100%
+  );
+  --gradient-hero-mobile: color-mix(in srgb, var(--color-navy-950) 92%, transparent);
 }
 
 @layer base {
@@ -108,6 +119,25 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-ice-100);
+  color: var(--color-primary);
+}
+
+html {
+  scrollbar-color: var(--color-slate-300) var(--color-bg);
 }
 
 .scroll-anchor {
